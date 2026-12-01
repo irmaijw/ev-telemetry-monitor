@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+pytest-cache-files-*/
+.pytest-session-*/
+*.py[cod]
+.venv/
+data/*
+!data/.gitkeep
+reports/*
+!reports/.gitkeep
