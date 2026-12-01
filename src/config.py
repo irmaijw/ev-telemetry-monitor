@@ -8,6 +8,7 @@ from math import isfinite
 class Scenario(StrEnum):
     NORMAL = "normal"
     UNDERVOLTAGE = "auxiliary_undervoltage"
+    OVERVOLTAGE = "auxiliary_overvoltage"
     OVERCURRENT = "auxiliary_overcurrent"
     OVERHEATING = "component_overheating"
     DROPOUT = "sensor_dropout"

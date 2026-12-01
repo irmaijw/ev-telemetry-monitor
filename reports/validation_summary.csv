@@ -1,0 +1,8 @@
+scenario,sample_count,expected_fault_codes,detected_fault_codes,expected_status,actual_status,data_completeness_pct,energy_coverage_pct,ground_truth_agreement
+normal,1000,,,PASS,PASS,100.0,100.0,True
+auxiliary_undervoltage,1000,AUX_UV,AUX_UV,FAIL,FAIL,100.0,100.0,True
+auxiliary_overvoltage,1000,AUX_OV,AUX_OV,FAIL,FAIL,100.0,100.0,True
+auxiliary_overcurrent,1000,AUX_OC,AUX_OC,FAIL,FAIL,100.0,100.0,True
+component_overheating,1000,COMP_OT,COMP_OT,FAIL,FAIL,100.0,100.0,True
+sensor_dropout,1000,SENSOR_DROPOUT,SENSOR_DROPOUT,FAIL,FAIL,98.25,92.892893,True
+combined_electrical_faults,1000,"AUX_UV, AUX_OC, COMP_OT","AUX_UV, AUX_OC, COMP_OT",FAIL,FAIL,100.0,100.0,True

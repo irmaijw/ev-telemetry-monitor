@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+primaryColor = "#2563B0"
+backgroundColor = "#F3F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#163653"
+borderColor = "#DCE4EC"
+redColor = "#C03939"
+greenColor = "#25836B"
+orangeColor = "#D97706"
+font = "sans-serif"
+baseRadius = "0.375rem"
+showWidgetBorder = true
+
+[browser]
+gatherUsageStats = false

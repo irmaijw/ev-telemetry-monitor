@@ -10,6 +10,7 @@ from src.simulator import SimulationConfig, simulate
 @pytest.mark.parametrize(("scenario", "codes"), [
     (Scenario.NORMAL, []),
     (Scenario.UNDERVOLTAGE, ["AUX_UV"]),
+    (Scenario.OVERVOLTAGE, ["AUX_OV"]),
     (Scenario.OVERCURRENT, ["AUX_OC"]),
     (Scenario.OVERHEATING, ["COMP_OT"]),
     (Scenario.DROPOUT, ["SENSOR_DROPOUT"]),
@@ -35,6 +36,7 @@ def test_strict_thresholds_and_event_consolidation():
     events = detect_faults(process_telemetry(raw))
     assert [event.fault_code for event in events] == ["AUX_OV", "AUX_OV"]
     assert [event.duration_s for event in events] == [1.0, 0.0]
+    assert [event.abnormal_sample_count for event in events] == [2, 1]
     assert [event.measured_value for event in events] == [31.0, 29.0]
     assert events[0].threshold == 28.0
     assert events[0].start_timestamp == raw.at[2, "timestamp"]
@@ -53,6 +55,7 @@ def test_dropout_collects_affected_sensors_and_splits_on_recovery():
     assert events[0].threshold is None
     assert events[0].measured_value is None
     assert events[0].duration_s == 1
+    assert events[0].abnormal_sample_count == 2
     assert events[1].start_timestamp == raw.at[3, "timestamp"]
 
 

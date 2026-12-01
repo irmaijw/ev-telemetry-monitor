@@ -1,0 +1,1 @@
+fault_code,fault_type,severity,start_timestamp,end_timestamp,duration_s,measured_value,threshold,session_id,sensor_columns,abnormal_sample_count,report_session_id,execution_id

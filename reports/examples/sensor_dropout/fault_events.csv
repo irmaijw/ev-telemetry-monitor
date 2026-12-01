@@ -1,0 +1,2 @@
+fault_code,fault_type,severity,start_timestamp,end_timestamp,duration_s,measured_value,threshold,session_id,sensor_columns,abnormal_sample_count,report_session_id,execution_id
+SENSOR_DROPOUT,Sensor dropout,critical,2025-01-01T00:10:50+00:00,2025-01-01T00:11:59+00:00,69.0,,,SYN-23caf56541eb04dd0120,aux_voltage_v,70,SYN-23caf56541eb04dd0120,04d7be3ccd69412c91151810a6448f57

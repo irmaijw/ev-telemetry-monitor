@@ -1,0 +1,114 @@
+{
+  "session_id": "SYN-53ea67b376d15a4de3fe",
+  "execution_id": "4c2199cc6846457ca4eb3adbd29b2128",
+  "scenario": "auxiliary_overvoltage",
+  "configuration": {
+    "scenario": "auxiliary_overvoltage",
+    "seed": 42,
+    "sample_count": 1000,
+    "sampling_interval_s": 1.0
+  },
+  "sampling_interval_s": 1.0,
+  "sample_count": 1000,
+  "test_duration_s": 999.0,
+  "data_source": "synthetic",
+  "thresholds": {
+    "undervoltage_v": 21.0,
+    "overvoltage_v": 28.0,
+    "overcurrent_a": 20.0,
+    "overheating_c": 60.0
+  },
+  "statistics": {
+    "aux_voltage_v": {
+      "unit": "V",
+      "count": 1000.0,
+      "mean": 25.125939438768118,
+      "std": 2.269156957082678,
+      "min": 23.71077073273839,
+      "25%": 24.020466552058366,
+      "50%": 24.23877289228168,
+      "75%": 24.485872761393434,
+      "max": 30.5
+    },
+    "aux_current_a": {
+      "unit": "A",
+      "count": 1000.0,
+      "mean": 10.508495598573521,
+      "std": 2.4955002212894475,
+      "min": 6.562063106540156,
+      "25%": 8.055198887938396,
+      "50%": 10.515370490260633,
+      "75%": 12.935374664950816,
+      "max": 14.480626044841934
+    },
+    "component_temp_c": {
+      "unit": "°C",
+      "count": 1000.0,
+      "mean": 36.98572406790249,
+      "std": 5.782768126361504,
+      "min": 26.84953931919155,
+      "25%": 31.95796828734396,
+      "50%": 37.014860400286935,
+      "75%": 42.004956700729196,
+      "max": 47.24754594375208
+    },
+    "vehicle_speed_kmh": {
+      "unit": "km/h",
+      "count": 1000.0,
+      "mean": 32.993572214580944,
+      "std": 22.98899666540392,
+      "min": 0.04169121400430603,
+      "25%": 10.12019345406081,
+      "50%": 32.98305070566676,
+      "75%": 55.94580265177903,
+      "max": 65.9887761692128
+    },
+    "aux_power_w": {
+      "unit": "W",
+      "count": 1000.0,
+      "mean": 262.2145387016521,
+      "std": 58.67563230996533,
+      "min": 161.48963286185085,
+      "25%": 209.34952257092564,
+      "50%": 264.58908189915115,
+      "75%": 315.85136917558145,
+      "max": 410.91183457978536
+    }
+  },
+  "energy": {
+    "observed_wh": 72.79113679710497,
+    "valid_integration_s": 999.0,
+    "elapsed_s": 999.0,
+    "coverage_pct": 100.0
+  },
+  "data_quality": {
+    "timeline_usable": true,
+    "completeness_pct": 100.0,
+    "valid_sensor_readings": 4000,
+    "expected_sensor_readings": 4000,
+    "validation_error": null,
+    "issues": []
+  },
+  "fault_events": [
+    {
+      "fault_code": "AUX_OV",
+      "fault_type": "Auxiliary overvoltage",
+      "severity": "high",
+      "start_timestamp": "2025-01-01T00:03:20+00:00",
+      "end_timestamp": "2025-01-01T00:05:49+00:00",
+      "duration_s": 149.0,
+      "measured_value": 30.5,
+      "threshold": 28.0,
+      "session_id": "SYN-53ea67b376d15a4de3fe",
+      "sensor_columns": [
+        "aux_voltage_v"
+      ],
+      "abnormal_sample_count": 150
+    }
+  ],
+  "status": "FAIL",
+  "interpretation": "Telemetry violated one or more configured fault rules.",
+  "fault_duration_convention": "Duration is last minus first abnormal sample time. A single-sample event is 0 s.",
+  "energy_method": "Observed energy integrates adjacent valid power readings. Missing intervals are excluded, so partial coverage leaves total session energy unknown.",
+  "limitations": "Synthetic electric bus telemetry for a simplified nominal 24 V auxiliary system. No physical vehicle measurements were taken. Thresholds and severity levels are illustrative engineering assumptions and have no validation against ITRI specifications or safety standards."
+}

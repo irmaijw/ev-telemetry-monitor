@@ -56,12 +56,14 @@ class SimulationResult:
 
 
 UNDERVOLTAGE = ("AUX_UV", "aux_voltage_v", 0.20, 0.35, 19.5)
+OVERVOLTAGE = ("AUX_OV", "aux_voltage_v", 0.20, 0.35, 30.5)
 OVERCURRENT = ("AUX_OC", "aux_current_a", 0.30, 0.50, 24.0)
 OVERHEATING = ("COMP_OT", "component_temp_c", 0.40, 0.60, 68.0)
 DROPOUT = ("SENSOR_DROPOUT", "aux_voltage_v", 0.65, 0.72, np.nan)
 INJECTIONS = {
     Scenario.NORMAL: (),
     Scenario.UNDERVOLTAGE: (UNDERVOLTAGE,),
+    Scenario.OVERVOLTAGE: (OVERVOLTAGE,),
     Scenario.OVERCURRENT: (OVERCURRENT,),
     Scenario.OVERHEATING: (OVERHEATING,),
     Scenario.DROPOUT: (DROPOUT,),

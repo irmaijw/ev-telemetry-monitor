@@ -1,0 +1,144 @@
+{
+  "session_id": "SYN-680e7d072522268fd831",
+  "execution_id": "82e45f4f34fb4d3faae2fd98a0deea3f",
+  "scenario": "combined_electrical_faults",
+  "configuration": {
+    "scenario": "combined_electrical_faults",
+    "seed": 42,
+    "sample_count": 1000,
+    "sampling_interval_s": 1.0
+  },
+  "sampling_interval_s": 1.0,
+  "sample_count": 1000,
+  "test_duration_s": 999.0,
+  "data_source": "synthetic",
+  "thresholds": {
+    "undervoltage_v": 21.0,
+    "overvoltage_v": 28.0,
+    "overcurrent_a": 20.0,
+    "overheating_c": 60.0
+  },
+  "statistics": {
+    "aux_voltage_v": {
+      "unit": "V",
+      "count": 1000.0,
+      "mean": 23.475939438768116,
+      "std": 1.685189673226837,
+      "min": 19.5,
+      "25%": 23.8784584296732,
+      "50%": 24.104691968199397,
+      "75%": 24.32492576774621,
+      "max": 24.696968486346275
+    },
+    "aux_current_a": {
+      "unit": "A",
+      "count": 1000.0,
+      "mean": 13.07180193138912,
+      "std": 5.909634227209288,
+      "min": 6.562063106540156,
+      "25%": 8.333287711022333,
+      "50%": 11.665572171980436,
+      "75%": 13.978466346919038,
+      "max": 24.0
+    },
+    "component_temp_c": {
+      "unit": "°C",
+      "count": 1000.0,
+      "mean": 43.186119512958,
+      "std": 13.684303688187375,
+      "min": 26.84953931919155,
+      "25%": 31.95796828734396,
+      "50%": 41.066363816065575,
+      "75%": 46.00079984771312,
+      "max": 68.0
+    },
+    "vehicle_speed_kmh": {
+      "unit": "km/h",
+      "count": 1000.0,
+      "mean": 32.993572214580944,
+      "std": 22.98899666540392,
+      "min": 0.04169121400430603,
+      "25%": 10.12019345406081,
+      "50%": 32.98305070566676,
+      "75%": 55.94580265177903,
+      "max": 65.9887761692128
+    },
+    "aux_power_w": {
+      "unit": "W",
+      "count": 1000.0,
+      "mean": 306.3777031714548,
+      "std": 137.32295213141933,
+      "min": 128.6967056149474,
+      "25%": 194.9582383506107,
+      "50%": 280.59584181547547,
+      "75%": 334.2717381628971,
+      "max": 590.6776418931781
+    }
+  },
+  "energy": {
+    "observed_wh": 85.05868248316119,
+    "valid_integration_s": 999.0,
+    "elapsed_s": 999.0,
+    "coverage_pct": 100.0
+  },
+  "data_quality": {
+    "timeline_usable": true,
+    "completeness_pct": 100.0,
+    "valid_sensor_readings": 4000,
+    "expected_sensor_readings": 4000,
+    "validation_error": null,
+    "issues": []
+  },
+  "fault_events": [
+    {
+      "fault_code": "AUX_UV",
+      "fault_type": "Auxiliary undervoltage",
+      "severity": "high",
+      "start_timestamp": "2025-01-01T00:03:20+00:00",
+      "end_timestamp": "2025-01-01T00:05:49+00:00",
+      "duration_s": 149.0,
+      "measured_value": 19.5,
+      "threshold": 21.0,
+      "session_id": "SYN-680e7d072522268fd831",
+      "sensor_columns": [
+        "aux_voltage_v"
+      ],
+      "abnormal_sample_count": 150
+    },
+    {
+      "fault_code": "AUX_OC",
+      "fault_type": "Auxiliary overcurrent",
+      "severity": "high",
+      "start_timestamp": "2025-01-01T00:05:00+00:00",
+      "end_timestamp": "2025-01-01T00:08:19+00:00",
+      "duration_s": 199.0,
+      "measured_value": 24.0,
+      "threshold": 20.0,
+      "session_id": "SYN-680e7d072522268fd831",
+      "sensor_columns": [
+        "aux_current_a"
+      ],
+      "abnormal_sample_count": 200
+    },
+    {
+      "fault_code": "COMP_OT",
+      "fault_type": "Component overheating",
+      "severity": "high",
+      "start_timestamp": "2025-01-01T00:06:40+00:00",
+      "end_timestamp": "2025-01-01T00:09:59+00:00",
+      "duration_s": 199.0,
+      "measured_value": 68.0,
+      "threshold": 60.0,
+      "session_id": "SYN-680e7d072522268fd831",
+      "sensor_columns": [
+        "component_temp_c"
+      ],
+      "abnormal_sample_count": 200
+    }
+  ],
+  "status": "FAIL",
+  "interpretation": "Telemetry violated one or more configured fault rules.",
+  "fault_duration_convention": "Duration is last minus first abnormal sample time. A single-sample event is 0 s.",
+  "energy_method": "Observed energy integrates adjacent valid power readings. Missing intervals are excluded, so partial coverage leaves total session energy unknown.",
+  "limitations": "Synthetic electric bus telemetry for a simplified nominal 24 V auxiliary system. No physical vehicle measurements were taken. Thresholds and severity levels are illustrative engineering assumptions and have no validation against ITRI specifications or safety standards."
+}

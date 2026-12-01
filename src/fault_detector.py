@@ -22,6 +22,7 @@ class FaultEvent:
     threshold: float | None
     session_id: str
     sensor_columns: tuple[str, ...]
+    abnormal_sample_count: int
 
 
 def detect_faults(
@@ -51,7 +52,7 @@ def detect_faults(
         start, end = timestamps.iat[first], timestamps.iat[last]
         events.append(FaultEvent(
             code, fault_type, severity, start, end, (end.value - start.value) / 1e9,
-            measured, threshold, session_id, columns,
+            measured, threshold, session_id, columns, int(last - first + 1),
         ))
 
     for code, fault_type, severity, column, compare, threshold in rules:

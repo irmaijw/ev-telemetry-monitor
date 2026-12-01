@@ -1,0 +1,2 @@
+fault_code,fault_type,severity,start_timestamp,end_timestamp,duration_s,measured_value,threshold,session_id,sensor_columns,abnormal_sample_count,report_session_id,execution_id
+AUX_OV,Auxiliary overvoltage,high,2025-01-01T00:03:20+00:00,2025-01-01T00:05:49+00:00,149.0,30.5,28.0,SYN-53ea67b376d15a4de3fe,aux_voltage_v,150,SYN-53ea67b376d15a4de3fe,4c2199cc6846457ca4eb3adbd29b2128

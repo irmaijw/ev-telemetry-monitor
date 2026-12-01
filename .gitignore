@@ -8,3 +8,13 @@ data/*
 !data/.gitkeep
 reports/*
 !reports/.gitkeep
+!reports/validation_summary.csv
+!reports/validation_report.md
+!reports/examples/
+reports/examples/*
+!reports/examples/*/
+reports/examples/*/*
+!reports/examples/*/processed_telemetry.csv
+!reports/examples/*/fault_events.csv
+!reports/examples/*/summary.json
+!reports/examples/*/report.md

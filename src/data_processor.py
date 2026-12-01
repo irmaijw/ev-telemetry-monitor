@@ -23,6 +23,27 @@ class ProcessedTelemetry:
     timeline_usable: bool
 
 
+@dataclass(frozen=True)
+class EnergyCoverage:
+    observed_wh: float | None
+    valid_integration_s: float | None
+    elapsed_s: float | None
+    coverage_pct: float | None
+
+
+def energy_coverage(processed: ProcessedTelemetry) -> EnergyCoverage:
+    """Measure the fraction of elapsed time bounded by valid power samples."""
+    if not processed.timeline_usable:
+        return EnergyCoverage(None, None, None, None)
+    data = processed.data
+    elapsed = data["timestamp"].diff().dt.total_seconds()
+    duration = float(elapsed.sum())
+    energy = data["aux_energy_wh"].dropna()
+    valid_time = float(elapsed.loc[energy.index].sum())
+    observed = float(energy.iloc[-1]) if valid_time > 0 else None
+    return EnergyCoverage(observed, valid_time, duration, 100 * valid_time / duration if duration else None)
+
+
 def electrical_metrics(data: pd.DataFrame) -> pd.DataFrame:
     """Integrate adjacent valid power samples with the trapezoidal rule.
 
